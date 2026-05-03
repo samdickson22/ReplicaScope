@@ -21,7 +21,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 #    Windows PowerShell: irm https://astral.sh/uv/install.ps1 | iex
 
 # 2. Clone and enter
-git clone <REPO_URL> replicascope && cd replicascope
+git clone https://github.com/samdickson22/ReplicaScope.git replicascope && cd replicascope
 
 # 3. Configure (cached fixtures are bundled — no API keys required)
 cp .env.example .env
