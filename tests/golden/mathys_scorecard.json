@@ -1,0 +1,114 @@
+{
+  "run_id": "b3a168203f0f",
+  "paper_doi": "n/a",
+  "accession": "GSE157827",
+  "rows": [
+    {
+      "claim_id": "C1",
+      "claim_text": "Disease cells show massive differential expression in excitatory neurons in AD",
+      "scope": "DE",
+      "paper_value": 1031,
+      "our_naive": 33,
+      "our_pseudobulk": 0,
+      "delta": 33,
+      "delta_ratio": 33.0,
+      "verdict": "RED",
+      "bootstrap_noise": {
+        "p5": 0.02133065263859351,
+        "p50": 0.039705707522679205,
+        "p95": 0.051699511662808215,
+        "n": 6,
+        "statistic": "std"
+      },
+      "notes": "naive=33 pseudobulk=0 ratio=33.0x"
+    },
+    {
+      "claim_id": "C2",
+      "claim_text": "Single-nucleus dataset resolves into ~12 cell-type clusters",
+      "scope": "cluster_count",
+      "paper_value": 12,
+      "our_naive": null,
+      "our_pseudobulk": 6,
+      "delta": -6,
+      "delta_ratio": null,
+      "verdict": "RED",
+      "bootstrap_noise": {
+        "p5": 0.02133065263859351,
+        "p50": 0.039705707522679205,
+        "p95": 0.051699511662808215,
+        "n": 6,
+        "statistic": "std"
+      },
+      "notes": "paper=12 ours=6"
+    },
+    {
+      "claim_id": "C3",
+      "claim_text": "Excitatory-neuron markers include SLC17A7 and CAMK2A",
+      "scope": "marker",
+      "paper_value": "SLC17A7, CAMK2A, RBFOX3",
+      "our_naive": null,
+      "our_pseudobulk": "MT-ND1, RPL23A, HLA-C, RPS20, CIRBP",
+      "delta": 0.0,
+      "delta_ratio": null,
+      "verdict": "RED",
+      "bootstrap_noise": {
+        "p5": 0.02133065263859351,
+        "p50": 0.039705707522679205,
+        "p95": 0.051699511662808215,
+        "n": 6,
+        "statistic": "std"
+      },
+      "notes": "jaccard=0.00"
+    }
+  ],
+  "headline_red_row_id": "C1",
+  "golden_delta": {
+    "subsample_sha256": "0394adae1dab5edd314a7404cb82499191eb56f275592d723ad024c6f5c82731",
+    "n_degs_naive_wilcoxon": 33,
+    "n_degs_pseudobulk": 0,
+    "delta_ratio": 33.0,
+    "tolerance_pct": 5.0,
+    "all_runs": [
+      {
+        "run_id": "cold_0",
+        "n_degs_naive_wilcoxon": 33,
+        "n_degs_pseudobulk": 0,
+        "delta_ratio": 33.0,
+        "our_clusters": 6
+      },
+      {
+        "run_id": "cold_1",
+        "n_degs_naive_wilcoxon": 33,
+        "n_degs_pseudobulk": 0,
+        "delta_ratio": 33.0,
+        "our_clusters": 6
+      },
+      {
+        "run_id": "cold_2",
+        "n_degs_naive_wilcoxon": 33,
+        "n_degs_pseudobulk": 0,
+        "delta_ratio": 33.0,
+        "our_clusters": 6
+      }
+    ],
+    "spread_fraction": 0.0,
+    "within_tolerance": true,
+    "frozen_at": "2026-05-02T21:46:37Z",
+    "machine_arch": "arm64-darwin",
+    "elapsed_seconds": 16.08334493637085,
+    "fixture": "data/cache/GSE157827/mathys_demo.h5ad",
+    "note": "Demo fixture is PBMC3K + 3 synthetic donors (PBMC3K fallback). Real Mathys runs replace the fixture without touching this script."
+  },
+  "pipeline_summary": {
+    "run_id": "b3a168203f0f",
+    "processed_path": "data/runs/b3a168203f0f/processed.h5ad",
+    "de_wilcoxon_path": "data/runs/b3a168203f0f/de_wilcoxon.parquet",
+    "de_pseudobulk_path": "data/runs/b3a168203f0f/de_pseudobulk.parquet",
+    "n_degs_naive_wilcoxon": 33,
+    "n_degs_pseudobulk": 0,
+    "our_clusters": 6,
+    "n_cells": 2699,
+    "n_donors": 6
+  },
+  "banner_amendment": null
+}

@@ -1,0 +1,54 @@
+{
+  "accessions": [],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "We identified 1031 differentially expressed genes in excitatory neurons between AD and control donors at FDR<0.05.",
+      "scope": "DE",
+      "target_cell_type": "Excitatory neurons",
+      "expected_direction": "neither",
+      "paper_value": 1031
+    },
+    {
+      "id": "C2",
+      "text": "Unsupervised clustering resolved the data into 12 major cell-type populations.",
+      "scope": "cluster_count",
+      "target_cell_type": "all",
+      "expected_direction": "n/a",
+      "paper_value": 12
+    },
+    {
+      "id": "C3",
+      "text": "Excitatory-neuron clusters were marked by SLC17A7, CAMK2A, and RBFOX3 expression.",
+      "scope": "marker",
+      "target_cell_type": "Excitatory neurons",
+      "expected_direction": "up",
+      "paper_value": [
+        "SLC17A7",
+        "CAMK2A",
+        "RBFOX3"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "Inhibitory neurons expressed GAD1 and GAD2.",
+      "scope": "marker",
+      "target_cell_type": "Inhibitory neurons",
+      "expected_direction": "up",
+      "paper_value": [
+        "GAD1",
+        "GAD2"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "Effect sizes in the 0.3-0.8 log2FC range.",
+      "scope": "effect_size",
+      "target_cell_type": "Excitatory neurons",
+      "expected_direction": "neither",
+      "paper_value": "0.3-0.8 log2FC"
+    }
+  ],
+  "model": "claude-opus-4-7",
+  "extracted_at": 1777783780.031092
+}

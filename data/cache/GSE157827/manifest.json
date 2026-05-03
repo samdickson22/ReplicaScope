@@ -1,0 +1,9 @@
+{
+  "fixture": "mathys_demo.h5ad",
+  "sha256": "0394adae1dab5edd314a7404cb82499191eb56f275592d723ad024c6f5c82731",
+  "n_cells": 2700,
+  "n_genes": 32738,
+  "n_donors": 6,
+  "source": "scanpy.datasets.pbmc3k() + synthetic donors (PBMC3K fallback)",
+  "note": "Real GSE157827 fixture-freeze requires ~80GB disk and lives in scripts/freeze_mathys_real.py (not run in this env)."
+}

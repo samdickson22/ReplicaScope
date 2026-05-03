@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "specs": 6,
+    "steering": 4,
+    "hooks": 3,
+    "mcp": 2
+  },
+  "specs": [
+    {
+      "file": ".kiro/specs/01-paper-ingestion.md",
+      "title": "Spec 01 \u2014 Paper Ingestion (PDF \u2192 TEI-shaped JSON)"
+    },
+    {
+      "file": ".kiro/specs/02-claim-extraction.md",
+      "title": "Spec 02 \u2014 Claim Extraction (Kiro \u2192 typed claim graph)"
+    },
+    {
+      "file": ".kiro/specs/03-data-fetch.md",
+      "title": "Spec 03 \u2014 Data Fetch (GEO accession \u2192 h5ad)"
+    },
+    {
+      "file": ".kiro/specs/04-pipeline.md",
+      "title": "Spec 04 \u2014 Scanpy Pipeline (h5ad \u2192 processed.h5ad)"
+    },
+    {
+      "file": ".kiro/specs/05-comparator.md",
+      "title": "Spec 05 \u2014 Comparator (claims \u00d7 rerun \u2192 scorecard)"
+    },
+    {
+      "file": ".kiro/specs/06-scorecard-ui.md",
+      "title": "Spec 06 \u2014 Scorecard UI (Dash, two-tab layout)"
+    }
+  ],
+  "steering": [
+    {
+      "file": ".kiro/steering/claim-schema.md",
+      "title": "Steering \u2014 Claim record schema"
+    },
+    {
+      "file": ".kiro/steering/coding-standards.md",
+      "title": "Steering \u2014 Coding standards"
+    },
+    {
+      "file": ".kiro/steering/demo-mode-policy.md",
+      "title": "Steering \u2014 Demo-mode policy"
+    },
+    {
+      "file": ".kiro/steering/scanpy-recipe.md",
+      "title": "Steering \u2014 Canonical Scanpy recipe"
+    }
+  ],
+  "hooks": [
+    {
+      "file": ".kiro/hooks/on-pdf-add-seed-cache.md",
+      "title": "Hook \u2014 on new PDF added, seed claim cache"
+    },
+    {
+      "file": ".kiro/hooks/on-pipeline-merge-update-manifest.md",
+      "title": "Hook \u2014 on pipeline merge, refresh Kiro manifest"
+    },
+    {
+      "file": ".kiro/hooks/on-spec-change-regen-tests.md",
+      "title": "Hook \u2014 on .kiro/specs change, regenerate tests"
+    }
+  ],
+  "mcp": [
+    {
+      "file": ".kiro/mcp/geo-mcp.json",
+      "title": "geo-mcp"
+    },
+    {
+      "file": ".kiro/mcp/scanpy-docs-mcp.json",
+      "title": "scanpy-docs-mcp"
+    }
+  ]
+}

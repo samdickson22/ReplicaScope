@@ -1,0 +1,10 @@
+{
+  "backend": "pdfplumber",
+  "title": "ReplicaScope demo paper - Mathys 2019 stand-in",
+  "abstract": "We profiled 80,660 single-nucleus transcriptomes from the prefrontal\ncortex of 24 individuals, 12 with high Alzheimer\u2019s disease pathology\nand 12 with no/low pathology. Unsupervised clustering resolved the\ndata into 12 major cell-type populations including excitatory neurons,\ninhibitory neurons, astrocytes, microglia, oligodendrocytes, OPCs\nand endothelial cells. We identified 1031 differentially expressed\ngenes in excitatory neurons between AD and control donors at FDR<0.05.\nExcitatory-neuron clusters were marked by SLC17A7, CAMK2A, and RBFOX3\nexpression. Inhibitory neurons expressed GAD1 and GAD2.",
+  "methods": "Nuclei were captured with 10x Genomics Chromium and aligned with\nCell Ranger. Downstream analysis used Scanpy 1.10 with harmonypy\nbatch correction across 24 donors, leiden clustering at resolution\n0.5, and Wilcoxon rank-sum DE testing. We applied no donor-level\npseudobulk aggregation; per-cell tests were used directly.\nKey findings\n(1) 1031 DEGs in excitatory neurons (AD vs control).\n(2) 12 cell-type clusters resolved by leiden.\n(3) Excitatory markers: SLC17A7, CAMK2A, RBFOX3.\n(4) Effect sizes in the 0.3-0.8 log2FC range.",
+  "body": "ReplicaScope demo paper - Mathys 2019 stand-in\nSingle-nucleus transcriptomic analysis of Alzheimer\u2019s disease\nAccession: GSE157827",
+  "sha256": "313011904cf2a603b38eb8a89dc4e76da2d01b90f5b833b19789760dd636affc",
+  "ingested_at": 1777762169.887226,
+  "n_bytes": 2103
+}

@@ -1,0 +1,37 @@
+{
+  "subsample_sha256": "0394adae1dab5edd314a7404cb82499191eb56f275592d723ad024c6f5c82731",
+  "n_degs_naive_wilcoxon": 33,
+  "n_degs_pseudobulk": 0,
+  "delta_ratio": 33.0,
+  "tolerance_pct": 5.0,
+  "all_runs": [
+    {
+      "run_id": "cold_0",
+      "n_degs_naive_wilcoxon": 33,
+      "n_degs_pseudobulk": 0,
+      "delta_ratio": 33.0,
+      "our_clusters": 6
+    },
+    {
+      "run_id": "cold_1",
+      "n_degs_naive_wilcoxon": 33,
+      "n_degs_pseudobulk": 0,
+      "delta_ratio": 33.0,
+      "our_clusters": 6
+    },
+    {
+      "run_id": "cold_2",
+      "n_degs_naive_wilcoxon": 33,
+      "n_degs_pseudobulk": 0,
+      "delta_ratio": 33.0,
+      "our_clusters": 6
+    }
+  ],
+  "spread_fraction": 0.0,
+  "within_tolerance": true,
+  "frozen_at": "2026-05-02T21:46:37Z",
+  "machine_arch": "arm64-darwin",
+  "elapsed_seconds": 16.08334493637085,
+  "fixture": "data/cache/GSE157827/mathys_demo.h5ad",
+  "note": "Demo fixture is PBMC3K + 3 synthetic donors (PBMC3K fallback). Real Mathys runs replace the fixture without touching this script."
+}

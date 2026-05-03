@@ -1,0 +1,18 @@
+{
+  "name": "scanpy-docs-mcp",
+  "description": "Read-only retrieval over the Scanpy 1.10 + harmonypy docs. Lets the building agent answer 'what does sc.pp.normalize_total do under target_sum=1e4?' without leaving the loop.",
+  "transport": "stdio",
+  "command": "python",
+  "args": ["-m", "tools.scanpy_docs_mcp"],
+  "tools": [
+    {
+      "name": "scanpy.lookup",
+      "description": "Lookup a symbol (e.g. 'sc.pp.normalize_total') and return its docstring + signature.",
+      "input_schema": {
+        "type": "object",
+        "properties": {"symbol": {"type": "string"}},
+        "required": ["symbol"]
+      }
+    }
+  ]
+}

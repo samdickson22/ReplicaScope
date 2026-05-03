@@ -1,0 +1,69 @@
+ReplicaScope — Ralph progress log
+=================================
+
+VERIFIED EVIDENCE (this iteration)
+----------------------------------
+- 17 unit + golden + fault tests pass (tests/unit, tests/golden, tests/e2e fault).
+- 1 e2e pipeline test passes (tests/e2e/test_pipeline_e2e.py, ~10 s).
+- End-to-end TestClient run: ingest demo PDF → run → headline RED row at
+  C1 (DE) with delta_ratio=33.0x. Cluster_count + marker rows also RED.
+- 3 cold runs of the pipeline agree within 0% spread (mathys_expected_delta.json).
+- FastAPI routes registered: /ingest, /run, /status (SSE), /scorecard,
+  /runs/{id}/events, /runs/{id}/processed, /healthz, /kiro/manifest.
+- Kiro manifest: 6 specs · 4 steering · 3 hooks · 2 MCP — header
+  generated from disk, not hard-coded.
+- Banner copy is byte-exact, guarded by tests/unit/test_banner.py.
+
+STORIES VERIFIED PASS
+---------------------
+US-00: H-1 fixtures + golden delta — frozen at 33.0x with 0% spread.
+US-01: PDF ingest — sha256-keyed cache, 50 MB cap.
+US-02: Claim extraction — Anthropic SDK with ephemeral cache breakpoint,
+       cached canonical claims for the demo seed.
+US-03: GEO fetch — GSE157827 fixture sha256-pinned and round-trips.
+US-04: Pipeline — full Scanpy recipe, naive Wilcoxon + pseudobulk DE,
+       33x collapse on the demo fixture.
+US-05: Comparator — DE/cluster/marker/effect_size scoring, RED at >5x p95.
+US-06: UMAP panel — side-by-side with paper-labels-or-donor decision tree.
+US-07: SSE event bus — buffered + heartbeat stream.
+US-08: Demo banner — verbatim copy + amendment fallback.
+US-09: Last-good replay — scorecard persisted; 404 (not 500) on unknown sha.
+US-10: Kiro tab — manifest-driven counts header, click-to-view nodes.
+
+LEARNINGS (carry to next iteration)
+-----------------------------------
+- pandas .groupby().groups returns label Index (barcodes), not positions —
+  use .indices for positional ix into sparse matrices.
+- Synthetic donor structure must (a) assign condition BY donor and
+  (b) inject per-donor multiplicative log-normal shift on a gene subset,
+  otherwise pseudoreplication signal collapses to zero.
+- Demo PDF generated from hand-crafted bytes (no reportlab/fpdf dep);
+  sha256 is stable so the seed_cache.py output round-trips.
+- Dash ALL-input pattern: dict ids ({"type":..., "path":...}) make
+  per-node click handlers trivial via ctx.triggered_id.
+
+=== Iteration: chrome-driven verification + bug fixes (2026-05-02 evening) ===
+
+Drove the ReplicaScope UI through Claude-for-Chrome end-to-end against real
+uvicorn :8000 + Dash :8050 with DEMO_MODE=0 (live claude-opus-4-7 extraction).
+
+Files changed this iteration:
+- app/api/main.py        — added load_dotenv(_ROOT/.env) so ANTHROPIC_API_KEY is in scope when uvicorn boots from a fresh shell.
+- scripts/seed_cache.py  — enriched the demo PDF body with abstract+methods+findings (1031 DEGs, 12 clusters, SLC17A7/CAMK2A/RBFOX3, GAD1/GAD2, 0.3-0.8 log2FC) so a live Claude call has substrate to extract from. New PDF sha = 313011904cf2a603b38eb8a89dc4e76da2d01b90f5b833b19789760dd636affc.
+- comparator/metrics.py  — log2fc_delta now coerces string range/unit values via _coerce_log2fc(); takes midpoint of numeric ranges, leading number otherwise. Fix surfaced when Claude returned paper_value='0.3-0.8 log2FC' for the effect_size scope and the old float() raised ValueError.
+- app/ui/layout.py       — added dcc.Location(id="url") so a URL-driven pre-seed can stand in for the OS file picker.
+- app/ui/callbacks.py    — added seed_from_url callback (?sha=... -> run-state.ingest) so Claude-for-Chrome (whose file_upload returns -32000 Not allowed for local paths) can drive the UI without a native dialog. Also fixed UMAP panel: poll_status was keying off a 'pipeline.done' event that never fires; now it watches for umap-stage ok and asks GET /runs/{id}/processed for the absolute path.
+
+Verification evidence:
+- Two live runs through real two-process stack (uvicorn :8000, Dash :8050).
+- Run 81df31c2ef89: scorecard with 5 rows, RED headline C1 (33x), YELLOW C5 (after string-range fix).
+- Chrome drive: navigated http://127.0.0.1:8050/?sha=...; clicked Run; observed full pipeline trace; C1..C5 rows rendered; UMAP side-by-side rendered (donor + leiden).
+- Kiro tab: 6 specs / 4 steering / 3 hooks / 2 MCP header; clicking Spec 05 loaded markdown into the file viewer.
+- 15-frame demo GIF downloaded as replicascope_e2e_demo.gif.
+- pytest -x: 18 passed, 5 (scanpy) warnings.
+
+Learnings:
+- Claude-for-Chrome's file_upload tool cannot reach local paths under /Users or /tmp — the chrome extension sandbox refuses with CDP -32000 Not allowed. URL-driven dcc.Location seed is the durable workaround.
+- Dash dcc.Upload's underlying <input type=file> isn't reliably found by the chrome MCP find tool either (returns "empty result"); coordinate clicks on the Run button work fine once the seed is in place.
+- DEMO_MODE=0 + wiped data/cache/claims/ is the proof-of-no-mocks contract: the JSON file written under that dir during the run is the only place the live extraction can leave a trace.
+- The `pipeline.done` synthetic event was never wired up in run_scanpy.py — the UI must look at the last real stage event (umap.ok) and then GET /runs/{id}/processed.

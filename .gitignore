@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+.env
+.env.local
+
+# OMC internal state — not for public repo
+.omc/
+
+# Claude / Cursor / IDE workspace state
+.claude/
+.cursor/
+
+# Data — runtime outputs are gitignored; cached fixtures are NOT (use git-lfs)
+data/runs/
+!data/runs/last_good/
+!data/runs/last_good/.gitkeep
+
+# Optional large fixtures — use git-lfs or release assets
+*.h5ad
+!data/cache/**/mathys_demo.h5ad
+!data/cache/**/wilk_demo.h5ad
+!tests/golden/**/*.h5ad
+
+# Editor
+.idea/
+.vscode/

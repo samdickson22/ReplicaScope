@@ -1,0 +1,21 @@
+{
+  "name": "geo-mcp",
+  "description": "GEO accession resolver. Maps GSE/GSM/SRP accessions to local h5ad fixtures (demo mode) or to GEOparse + sra-toolkit (real mode).",
+  "transport": "stdio",
+  "command": "python",
+  "args": ["-m", "pipelines.fetch_geo", "--mcp"],
+  "env": {
+    "DEMO_MODE": "1"
+  },
+  "tools": [
+    {
+      "name": "geo.resolve",
+      "description": "Given an accession, return {h5ad_path, sha256, cache_hit}.",
+      "input_schema": {
+        "type": "object",
+        "properties": {"accession": {"type": "string"}},
+        "required": ["accession"]
+      }
+    }
+  ]
+}
